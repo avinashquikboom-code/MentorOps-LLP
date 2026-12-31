@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #002b45;
+  --color-navy-dark: #001c2e;
+  --color-navy-light: #0a3d5c;
+  --color-cyan-brand: #00d5e5;
+  --color-cyan-dark: #00b2c2;
+  --color-surface: #f4f7f9;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f2536;
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* Custom subtle grid texture for dark engineering sections */
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 213, 229, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 213, 229, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Diagonal visual divider for Why Efficient HVAC section */
+.diagonal-cyan-edge {
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0% 100%);
+}
+
+.diagonal-cyan-accent {
+  clip-path: polygon(84% 0, 100% 0, 86% 100%, 70% 100%);
+}
+
+@media (max-width: 1023px) {
+  .diagonal-cyan-edge {
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+}
+
+/* Smooth keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.65s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
