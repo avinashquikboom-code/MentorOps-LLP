@@ -68,9 +68,9 @@ function getDefaultStore(): LocalStore {
       tagline: "Engineering Performance Beyond Temperature Control.",
       footerDesc:
         "Specialized industrial HVAC and process cooling engineering partner delivering end-to-end reliability from design through long-term plant operations.",
-      location: "Vadodara, Gujarat, India",
-      phone: "+91 98795 43210",
-      email: "info@mentorops.in",
+      location: "Vadodara, Gujarat | Pune, Maharashtra",
+      phone: "+91 77200 80400",
+      email: "sales@mentorops.in",
       supportHours: "Mon–Sat Engineering Desk · 24/7 Emergency Plant Support",
       topBarTags: [
         "Industrial HVAC",
@@ -80,7 +80,7 @@ function getDefaultStore(): LocalStore {
       ],
       linkedinUrl: "https://www.linkedin.com",
       youtubeUrl: "https://www.youtube.com",
-      copyrightText: "© 2026 MentorOps LLP. All Rights Reserved.",
+      copyrightText: "© 2026 Mentor Ops LLP. All Rights Reserved.",
       privacyPolicy:
         "MentorOps LLP respects your privacy and handles all plant enquiry data strictly for engineering consultation purposes.",
       termsConditions:

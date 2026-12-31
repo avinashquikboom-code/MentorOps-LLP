@@ -11,11 +11,13 @@ export const COMPANY_INFO = {
   tagline: "Engineering Performance Beyond Temperature Control.",
   description:
     "Specialized industrial HVAC and process cooling engineering partner delivering end-to-end reliability from design through long-term plant operations.",
-  location: "Vadodara, Gujarat, India",
-  phone: "+91 98795 43210",
-  phoneHref: "tel:+919879543210",
-  email: "info@mentorops.in",
-  emailHref: "mailto:info@mentorops.in",
+  location: "Vadodara, Gujarat | Pune, Maharashtra",
+  phone: "+91 77200 80400",
+  phoneHref: "tel:+917720080400",
+  email: "sales@mentorops.in",
+  emailHref: "mailto:sales@mentorops.in",
+  website: "www.mentorops.in",
+  websiteHref: "https://www.mentorops.in",
   topBarTags: [
     "Industrial HVAC",
     "Process Cooling",
