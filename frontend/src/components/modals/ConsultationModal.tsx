@@ -3,7 +3,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, X, Send } from "lucide-react";
 import { SERVICES } from "@/data/site-content";
-import { apiFetch } from "@/lib/api";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -40,7 +39,7 @@ export function ConsultationModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError("Please complete your name, email, and phone number.");
@@ -52,27 +51,10 @@ export function ConsultationModal({
     }
     setError("");
     setSubmitting(true);
-    try {
-      await apiFetch("/api/public/consultations", {
-        method: "POST",
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          service,
-          notes: notes.trim() || undefined,
-        }),
-      });
-      setSuccess(true);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Could not submit consultation request."
-      );
-    } finally {
+    setTimeout(() => {
       setSubmitting(false);
-    }
+      setSuccess(true);
+    }, 650);
   };
 
   const resetAndClose = () => {

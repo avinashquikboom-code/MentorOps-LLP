@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Plus, Pencil, Trash2, X, Loader2, Search } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Loader2, Search, CheckCircle2 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 
 export interface FieldConfig {
@@ -40,6 +40,12 @@ export function CrudModule({
   const [form, setForm] = useState<Record<string, unknown>>({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [toast, setToast] = useState("");
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(""), 2800);
+  };
 
   const load = async () => {
     setLoading(true);
@@ -122,12 +128,14 @@ export function CrudModule({
           { method: "PUT", body: JSON.stringify(payload) },
           true
         );
+        showToast(`${title} updated successfully.`);
       } else {
         await apiFetch(
           endpoint,
           { method: "POST", body: JSON.stringify(payload) },
           true
         );
+        showToast(`${title} created successfully.`);
       }
       setDrawerOpen(false);
       await load();
@@ -142,6 +150,7 @@ export function CrudModule({
   const handleDelete = async (id: string) => {
     if (!confirm(`Delete this ${title.toLowerCase()} record?`)) return;
     await apiFetch(`${endpoint}/${id}`, { method: "DELETE" }, true);
+    showToast(`${title} deleted.`);
     await load();
     onChanged?.();
   };
@@ -158,6 +167,13 @@ export function CrudModule({
 
   return (
     <div className="space-y-4 animate-panel-fade">
+      {toast && (
+        <div className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2 rounded-xl bg-[#001829] px-4 py-3 text-xs font-bold text-white shadow-xl border border-[#00D5E5]/40 animate-panel-fade">
+          <CheckCircle2 className="h-4 w-4 text-[#00D5E5]" />
+          {toast}
+        </div>
+      )}
+
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-white p-4 border border-slate-200/80 shadow-sm">
         <div className="flex flex-1 items-center gap-3">

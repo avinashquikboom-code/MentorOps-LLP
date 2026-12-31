@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -34,6 +35,7 @@ export function MentorOpsApp() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-[100dvh] flex flex-col bg-white overflow-x-clip">
       <Header
         onOpenConsultation={openConsultation}
@@ -86,5 +88,6 @@ export function MentorOpsApp() {
         onRequestConsultation={(serviceName) => openConsultation(serviceName)}
       />
     </div>
+    </MotionConfig>
   );
 }

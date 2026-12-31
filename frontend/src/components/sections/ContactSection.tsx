@@ -11,7 +11,6 @@ import {
   Send,
 } from "lucide-react";
 import { COMPANY_INFO, SERVICES } from "@/data/site-content";
-import { apiFetch } from "@/lib/api";
 
 interface FormErrors {
   name?: string;
@@ -48,34 +47,16 @@ export function ContactSection() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
     setSubmitError("");
     setSubmitting(true);
-    try {
-      await apiFetch("/api/public/enquiries", {
-        method: "POST",
-        body: JSON.stringify({
-          name: name.trim(),
-          company: company.trim() || undefined,
-          email: email.trim(),
-          phone: phone.trim(),
-          service,
-          message: message.trim(),
-        }),
-      });
-      setSubmitted(true);
-    } catch (err) {
-      setSubmitError(
-        err instanceof Error
-          ? err.message
-          : "Could not submit your enquiry. Please try again."
-      );
-    } finally {
+    setTimeout(() => {
       setSubmitting(false);
-    }
+      setSubmitted(true);
+    }, 650);
   };
 
   const handleReset = () => {

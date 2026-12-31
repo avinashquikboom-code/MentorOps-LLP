@@ -1,6 +1,9 @@
+"use client";
+
 import { Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO, QUICK_LINKS, SERVICES } from "@/data/site-content";
 import { Logo } from "@/components/ui/Logo";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import type { ServiceItem } from "@/types/site";
 
 interface FooterProps {
@@ -11,6 +14,7 @@ export function Footer({ onSelectService }: FooterProps) {
   return (
     <footer className="bg-[#001c2e] text-slate-300 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+        <Reveal y={18} duration={0.55}>
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Company */}
           <div className="space-y-5">
@@ -144,6 +148,7 @@ export function Footer({ onSelectService }: FooterProps) {
             </ul>
           </div>
         </div>
+        </Reveal>
       </div>
 
       {/* Bottom Legal Bar */}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, MapPin } from "lucide-react";
 import { PROJECTS } from "@/data/site-content";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/ui/MotionPrimitives";
 import type { ProjectItem } from "@/types/site";
 
 interface ProjectCardProps {
@@ -23,14 +24,14 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           onSelect(project);
         }
       }}
-      className="group relative h-[320px] sm:h-[360px] lg:h-[390px] w-full overflow-hidden rounded-2xl bg-[#002B45] shadow-md hover:shadow-2xl hover:shadow-[#002B45]/25 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D5E5]"
+      className="group relative h-[320px] sm:h-[360px] lg:h-[390px] w-full overflow-hidden rounded-2xl bg-[#002B45] shadow-md hover:shadow-2xl hover:shadow-[#002B45]/25 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D5E5]"
     >
       <Image
         src={project.image}
         alt={`${project.title} - ${project.location}`}
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        className="object-cover object-center transition-transform duration-700 group-hover:scale-108"
+        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
       />
       <div
         className="absolute inset-0 transition-opacity duration-300"
@@ -40,7 +41,6 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         }}
       />
 
-      {/* Category Pill */}
       <div className="absolute top-4 left-4 right-4 sm:top-5 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center rounded-full bg-[#00D5E5]/90 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#002B45] shadow-sm">
           {project.category}
@@ -50,7 +50,6 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         </span>
       </div>
 
-      {/* Bottom Content */}
       <div className="absolute inset-x-0 bottom-0 p-6">
         <h3 className="text-2xl font-bold text-white leading-snug group-hover:text-[#00D5E5] transition-colors">
           {project.title}
@@ -82,7 +81,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   return (
     <section id="projects" className="bg-[#f4f7f9] py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#008fa0]">
               Proven Execution
@@ -104,21 +103,20 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             {showAll ? "Show Featured Projects" : "View All Projects"}
             <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
+        </Reveal>
 
-        <div
+        <StaggerGrid
+          stagger={0.11}
           className={`mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 ${
             showAll ? "lg:grid-cols-2" : "lg:grid-cols-3"
           }`}
         >
           {displayedProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onSelect={onSelectProject}
-            />
+            <StaggerItem key={project.id} y={24}>
+              <ProjectCard project={project} onSelect={onSelectProject} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

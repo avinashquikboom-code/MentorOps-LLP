@@ -25,13 +25,35 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const sections = ["home", "services", "why-efficient", "industries", "projects", "contact"];
+      for (const id of [...sections].reverse()) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          setActiveSection(id);
+          break;
+        }
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -126,15 +148,25 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
             <div className="hidden lg:flex items-center gap-7">
               <a
                 href="#home"
-                className="text-sm font-semibold text-[#002B45] hover:text-[#00b2c2] transition-colors"
+                className={`relative py-2 text-sm font-semibold transition-colors ${
+                  activeSection === "home" ? "text-[#008fa0]" : "text-[#002B45] hover:text-[#00b2c2]"
+                }`}
               >
                 Home
+                {activeSection === "home" && (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#00D5E5]" />
+                )}
               </a>
               <a
                 href="#why-efficient"
-                className="text-sm font-semibold text-[#002B45] hover:text-[#00b2c2] transition-colors"
+                className={`relative py-2 text-sm font-semibold transition-colors ${
+                  activeSection === "why-efficient" ? "text-[#008fa0]" : "text-[#002B45] hover:text-[#00b2c2]"
+                }`}
               >
                 About Us
+                {activeSection === "why-efficient" && (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#00D5E5]" />
+                )}
               </a>
 
               {/* Services Dropdown */}
@@ -206,21 +238,36 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
 
               <a
                 href="#industries"
-                className="text-sm font-semibold text-[#002B45] hover:text-[#00b2c2] transition-colors"
+                className={`relative py-2 text-sm font-semibold transition-colors ${
+                  activeSection === "industries" ? "text-[#008fa0]" : "text-[#002B45] hover:text-[#00b2c2]"
+                }`}
               >
                 Industries
+                {activeSection === "industries" && (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#00D5E5]" />
+                )}
               </a>
               <a
                 href="#projects"
-                className="text-sm font-semibold text-[#002B45] hover:text-[#00b2c2] transition-colors"
+                className={`relative py-2 text-sm font-semibold transition-colors ${
+                  activeSection === "projects" ? "text-[#008fa0]" : "text-[#002B45] hover:text-[#00b2c2]"
+                }`}
               >
                 Projects
+                {activeSection === "projects" && (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#00D5E5]" />
+                )}
               </a>
               <a
                 href="#contact"
-                className="text-sm font-semibold text-[#002B45] hover:text-[#00b2c2] transition-colors"
+                className={`relative py-2 text-sm font-semibold transition-colors ${
+                  activeSection === "contact" ? "text-[#008fa0]" : "text-[#002B45] hover:text-[#00b2c2]"
+                }`}
               >
                 Contact Us
+                {activeSection === "contact" && (
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#00D5E5]" />
+                )}
               </a>
             </div>
 
