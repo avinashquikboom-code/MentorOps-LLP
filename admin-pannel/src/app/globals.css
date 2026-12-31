@@ -2,21 +2,59 @@
 
 @theme inline {
   --color-navy: #002b45;
-  --color-navy-dark: #001c2e;
+  --color-navy-dark: #001829;
+  --color-navy-mid: #0a3d5c;
   --color-cyan-brand: #00d5e5;
-  --color-surface: #f4f7f9;
+  --color-cyan-dark: #00a9b8;
+  --color-surface: #f4f7fa;
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
 body {
   overflow-x: clip;
+  background-color: #f4f7fa;
   font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .bg-engineering-grid {
   background-image:
-    linear-gradient(to right, rgba(0, 213, 229, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 213, 229, 0.06) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(0, 213, 229, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 213, 229, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle custom scrollbars for dark sidebar and tables */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 213, 229, 0.45);
+}
+
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-fade {
+  animation: panelFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

@@ -55,27 +55,61 @@ const ICON_OPTIONS = [
   "ShieldCheck", "Leaf",
 ];
 
-const NAV_ITEMS = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { id: "settings", label: "Website Settings", icon: Settings },
-  { id: "hero", label: "Hero Section", icon: Sparkles },
-  { id: "about", label: "About Us", icon: Info },
-  { id: "services", label: "Services", icon: Wrench },
-  { id: "industries", label: "Industries", icon: Factory },
-  { id: "projects", label: "Projects", icon: Briefcase },
-  { id: "why-choose", label: "Why Choose Us", icon: ShieldCheck },
-  { id: "statistics", label: "Statistics", icon: TrendingUp },
-  { id: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
-  { id: "enquiries", label: "Enquiries / Leads", icon: Inbox },
-  { id: "consultations", label: "Consultations", icon: CalendarClock },
-  { id: "media", label: "Media Library", icon: ImageIcon },
-  { id: "seo", label: "SEO Management", icon: FileSearch },
-  { id: "navigation", label: "Navigation", icon: Navigation },
-  { id: "footer", label: "Footer Management", icon: PanelBottom },
-  { id: "users", label: "User Management", icon: Users, adminOnly: true },
-  { id: "logs", label: "Activity Logs", icon: Activity },
-  { id: "profile", label: "Profile Settings", icon: UserCog },
+interface NavItemDef {
+  id: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  adminOnly?: boolean;
+}
+
+const NAV_GROUPS: { title: string; items: NavItemDef[] }[] = [
+  {
+    title: "Overview",
+    items: [
+      { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+    ],
+  },
+  {
+    title: "Content Management",
+    items: [
+      { id: "hero", label: "Hero Section", icon: Sparkles },
+      { id: "about", label: "About Us", icon: Info },
+      { id: "services", label: "Services", icon: Wrench },
+      { id: "industries", label: "Industries", icon: Factory },
+      { id: "projects", label: "Projects", icon: Briefcase },
+      { id: "why-choose", label: "Why Choose Us", icon: ShieldCheck },
+      { id: "statistics", label: "Statistics", icon: TrendingUp },
+      { id: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
+    ],
+  },
+  {
+    title: "Leads & Media",
+    items: [
+      { id: "enquiries", label: "Enquiries / Leads", icon: Inbox },
+      { id: "consultations", label: "Consultations", icon: CalendarClock },
+      { id: "media", label: "Media Library", icon: ImageIcon },
+    ],
+  },
+  {
+    title: "Configuration",
+    items: [
+      { id: "settings", label: "Website Settings", icon: Settings },
+      { id: "seo", label: "SEO Management", icon: FileSearch },
+      { id: "navigation", label: "Navigation", icon: Navigation },
+      { id: "footer", label: "Footer Management", icon: PanelBottom },
+    ],
+  },
+  {
+    title: "System & Security",
+    items: [
+      { id: "users", label: "User Management", icon: Users, adminOnly: true },
+      { id: "logs", label: "Activity Logs", icon: Activity },
+      { id: "profile", label: "Profile Settings", icon: UserCog },
+    ],
+  },
 ];
+
+const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 
 export function AdminShell() {
   const router = useRouter();
@@ -84,6 +118,7 @@ export function AdminShell() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardResponse | null>(null);
   const [dashLoading, setDashLoading] = useState(true);
 
@@ -97,7 +132,7 @@ export function AdminShell() {
       );
       setDashboard(data);
     } catch {
-      // ignore here; auth guard below handles 401
+      // auth guard handles unauthorized session
     } finally {
       setDashLoading(false);
     }
@@ -109,6 +144,7 @@ export function AdminShell() {
       router.replace("/admin/login");
       return;
     }
+
     apiFetch<StoredAdminUser>("/api/auth/me", {}, true)
       .then((me) => {
         setUser(me);
@@ -125,7 +161,7 @@ export function AdminShell() {
     try {
       await apiFetch("/api/auth/logout", { method: "POST" }, true);
     } catch {
-      // ignore network error on logout
+      // ignore network error
     }
     clearAuthSession();
     router.replace("/admin/login");
@@ -133,22 +169,28 @@ export function AdminShell() {
 
   if (!authChecked) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center bg-[#f4f7f9] text-[#002B45] font-semibold text-sm">
-        Verifying MentorOps Admin session...
+      <div className="min-h-[100dvh] flex flex-col items-center justify-center gap-3 bg-[#f4f7fa]">
+        <div className="h-9 w-9 rounded-full border-3 border-[#002B45]/15 border-t-[#00D5E5] animate-spin" />
+        <p className="text-sm font-semibold text-[#002B45]">
+          Loading MentorOps Admin...
+        </p>
       </div>
     );
   }
 
-  const activeNav = NAV_ITEMS.find((n) => n.id === activeTab) || NAV_ITEMS[0];
-  const visibleNav = NAV_ITEMS.filter(
-    (item) => !item.adminOnly || user?.role === "ADMIN"
+  const activeNav =
+    ALL_NAV_ITEMS.find((n) => n.id === activeTab) || ALL_NAV_ITEMS[0];
+  const activeGroup = NAV_GROUPS.find((g) =>
+    g.items.some((item) => item.id === activeTab)
   );
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
   const renderContent = () => {
     switch (activeTab) {
       case "dashboard":
         return (
           <DashboardOverview
+            userName={user?.name}
             data={dashboard}
             loading={dashLoading}
             onNavigate={(tab) => setActiveTab(tab)}
@@ -463,78 +505,103 @@ export function AdminShell() {
     }
   };
 
+  const newEnqCount = dashboard?.kpis.newEnquiries ?? 0;
+
   return (
-    <div className="min-h-[100dvh] flex bg-[#f4f7f9] overflow-x-clip">
+    <div className="min-h-[100dvh] flex bg-[#f4f7fa] overflow-x-clip">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#001829]/60 backdrop-blur-xs lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#001c2e] text-slate-300 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-[268px] shrink-0 bg-[#001829] text-slate-300 flex flex-col border-r border-white/10 transition-transform duration-250 lg:sticky lg:top-0 lg:h-[100dvh] lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between px-4 h-16 border-b border-white/10">
-          <Logo variant="light" className="scale-90 origin-left" />
+        {/* Logo Area */}
+        <div className="flex items-center justify-between px-4 h-[72px] border-b border-white/10">
+          <Logo variant="light" className="scale-[0.86] origin-left" priority />
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
             className="lg:hidden rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
-          {visibleNav.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
+        {/* Grouped Navigation */}
+        <nav className="flex-1 overflow-y-auto sidebar-scroll px-3 py-4 space-y-5">
+          {NAV_GROUPS.map((group) => {
+            const visibleItems = group.items.filter(
+              (item) => !item.adminOnly || user?.role === "ADMIN"
+            );
+            if (visibleItems.length === 0) return null;
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setActiveTab(item.id);
-                  setSidebarOpen(false);
-                }}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
-                  active
-                    ? "bg-[#00D5E5] text-[#002B45] font-bold"
-                    : "text-slate-300 hover:bg-white/8 hover:text-white"
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span className="truncate">{item.label}</span>
-                {item.id === "enquiries" && (dashboard?.kpis.newEnquiries ?? 0) > 0 && (
-                  <span
-                    className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                      active
-                        ? "bg-[#002B45] text-white"
-                        : "bg-[#00D5E5] text-[#002B45]"
-                    }`}
-                  >
-                    {dashboard?.kpis.newEnquiries}
-                  </span>
-                )}
-              </button>
+              <div key={group.title}>
+                <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                  {group.title}
+                </p>
+                <div className="space-y-0.5">
+                  {visibleItems.map((item) => {
+                    const Icon = item.icon;
+                    const active = activeTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(item.id);
+                          setSidebarOpen(false);
+                        }}
+                        className={`relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] transition-all cursor-pointer ${
+                          active
+                            ? "bg-gradient-to-r from-[#00D5E5]/20 to-[#00D5E5]/5 text-white font-bold"
+                            : "text-slate-300/90 hover:bg-white/5 hover:text-white font-medium"
+                        }`}
+                      >
+                        {active && (
+                          <span
+                            className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#00D5E5]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <Icon
+                          className={`h-4 w-4 shrink-0 ${
+                            active ? "text-[#00D5E5]" : "text-slate-400"
+                          }`}
+                        />
+                        <span className="truncate">{item.label}</span>
+                        {item.id === "enquiries" && newEnqCount > 0 && (
+                          <span className="ml-auto rounded-full bg-[#00D5E5] px-2 py-0.5 text-[10px] font-extrabold text-[#001829]">
+                            {newEnqCount}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </nav>
 
-        <div className="p-3 border-t border-white/10">
+        {/* Bottom Website Link */}
+        <div className="p-3.5 border-t border-white/10">
           <a
-            href={process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}
+            href={siteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#00D5E5]/30 bg-[#00D5E5]/10 px-3 py-2.5 text-xs font-bold text-[#00D5E5] hover:bg-[#00D5E5] hover:text-[#001829] transition-colors"
           >
-            <Globe className="h-3.5 w-3.5 text-[#00D5E5]" />
-            View Live Website
+            <Globe className="h-3.5 w-3.5" />
+            Open Live Website
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>
@@ -543,68 +610,125 @@ export function AdminShell() {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-[72px] bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open sidebar"
-              className="lg:hidden rounded-lg p-2 text-[#002B45] hover:bg-slate-100"
+              className="lg:hidden rounded-xl border border-slate-200 p-2 text-[#002B45] hover:bg-slate-50"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-1.5 text-sm min-w-0">
-              <span className="hidden sm:inline text-slate-400 font-medium">
-                Admin
-              </span>
-              <ChevronRight className="hidden sm:inline h-4 w-4 text-slate-300" />
-              <h1 className="font-bold text-[#002B45] truncate">
+            <div className="min-w-0">
+              <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <span>{activeGroup?.title || "Admin"}</span>
+                <ChevronRight className="h-3 w-3" />
+                <span className="text-[#00a9b8]">{activeNav.label}</span>
+              </div>
+              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#002B45] truncate leading-tight">
                 {activeNav.label}
               </h1>
             </div>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setActiveTab("enquiries")}
-              aria-label="New enquiries notification"
-              className="relative rounded-xl p-2 text-slate-600 hover:bg-slate-100 cursor-pointer"
+            <a
+              href={siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-[#002B45] hover:border-[#00D5E5] hover:bg-white transition-colors"
             >
-              <Bell className="h-5 w-5" />
-              {(dashboard?.kpis.newEnquiries ?? 0) > 0 && (
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#00D5E5]" />
-              )}
-            </button>
+              <Globe className="h-3.5 w-3.5 text-[#00a9b8]" />
+              Live Site
+            </a>
 
+            {/* Notifications Popover */}
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setProfileOpen((p) => !p)}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-1.5 hover:bg-slate-50 cursor-pointer"
+                onClick={() => {
+                  setNotifOpen((p) => !p);
+                  setProfileOpen(false);
+                }}
+                aria-label="Notifications"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 cursor-pointer"
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#002B45] text-xs font-bold text-[#00D5E5]">
+                <Bell className="h-4.5 w-4.5" />
+                {newEnqCount > 0 && (
+                  <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#00D5E5] ring-2 ring-white" />
+                )}
+              </button>
+
+              {notifOpen && (
+                <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white border border-slate-200 shadow-2xl shadow-[#002B45]/12 p-4 z-50">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#002B45]">
+                    Notifications
+                  </p>
+                  <div className="mt-3 space-y-2.5 text-xs">
+                    <div className="rounded-xl bg-[#f4f7fa] p-3 border border-slate-100">
+                      <p className="font-bold text-[#002B45]">
+                        {newEnqCount} New Enquir{newEnqCount === 1 ? "y" : "ies"}
+                      </p>
+                      <p className="text-slate-500 mt-0.5">
+                        Awaiting engineering team follow-up.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setNotifOpen(false);
+                          setActiveTab("enquiries");
+                        }}
+                        className="mt-2 font-bold text-[#00a9b8] hover:underline cursor-pointer"
+                      >
+                        Open Enquiries →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Profile Dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setProfileOpen((p) => !p);
+                  setNotifOpen(false);
+                }}
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white pl-2 pr-3 py-1.5 hover:bg-slate-50 cursor-pointer"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#002B45] text-xs font-extrabold text-[#00D5E5]">
                   {user?.name?.charAt(0).toUpperCase() || "A"}
                 </span>
                 <span className="hidden sm:block text-left leading-tight">
                   <span className="block text-xs font-bold text-[#002B45]">
                     {user?.name}
                   </span>
-                  <span className="block text-[10px] font-semibold uppercase text-slate-500">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-[#00a9b8]">
                     {user?.role}
                   </span>
                 </span>
               </button>
 
               {profileOpen && (
-                <div className="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-50">
+                <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-white border border-slate-200 shadow-2xl shadow-[#002B45]/12 py-1.5 z-50">
+                  <div className="px-4 py-2 border-b border-slate-100">
+                    <p className="text-xs font-bold text-[#002B45] truncate">
+                      {user?.name}
+                    </p>
+                    <p className="text-[11px] text-slate-500 truncate">
+                      {user?.email}
+                    </p>
+                  </div>
                   <button
                     type="button"
                     onClick={() => {
                       setProfileOpen(false);
                       setActiveTab("profile");
                     }}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-[#002B45] hover:bg-slate-50 cursor-pointer"
+                    className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-[#002B45] hover:bg-slate-50 cursor-pointer"
                   >
                     <UserCog className="h-4 w-4 text-slate-500" />
                     Profile Settings
@@ -612,7 +736,7 @@ export function AdminShell() {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 cursor-pointer"
+                    className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 cursor-pointer"
                   >
                     <LogOut className="h-4 w-4" />
                     Sign Out
@@ -623,8 +747,8 @@ export function AdminShell() {
           </div>
         </header>
 
-        {/* Scrollable Workspace */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1600px] w-full mx-auto">
+        {/* Scrollable Main Workspace */}
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
           {renderContent()}
         </main>
       </div>
