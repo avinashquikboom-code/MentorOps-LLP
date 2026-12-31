@@ -10,14 +10,22 @@
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  width: 100%;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
+  width: 100%;
   background-color: #ffffff;
   color: #0f2536;
   font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -26,14 +34,46 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Offset anchor scroll positions beneath sticky two-level header */
-section[id] {
-  scroll-margin-top: 108px;
+section {
+  width: 100%;
 }
 
-@media (max-width: 1023px) {
-  section[id] {
-    scroll-margin-top: 96px;
+img {
+  max-width: 100%;
+}
+
+/* Fluid typography helpers */
+.hero-title {
+  font-size: clamp(1.95rem, 4.4vw, 3.85rem);
+  line-height: 1.09;
+}
+
+.section-title {
+  font-size: clamp(1.625rem, 2.6vw, 2.55rem);
+  line-height: 1.15;
+}
+
+/* Consistent wide responsive site container */
+.site-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    width: 94%;
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1600px) {
+  .site-container {
+    width: 92%;
+    max-width: 1600px;
   }
 }
 

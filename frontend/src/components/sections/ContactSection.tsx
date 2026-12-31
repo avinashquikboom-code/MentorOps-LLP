@@ -72,14 +72,14 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="bg-white py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Info Column */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#008fa0]">
               Contact Us
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#002B45]">
+            <h2 className="mt-3 section-title font-extrabold tracking-tight text-[#002B45]">
               Let&apos;s Engineer Your Next Industrial Project
             </h2>
             <p className="mt-4 text-base text-slate-600 leading-relaxed">
@@ -153,7 +153,7 @@ export function ContactSection() {
           </div>
 
           {/* Right Form Column */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <div className="rounded-2xl border border-slate-200 bg-[#f4f7f9]/70 p-6 sm:p-9 shadow-sm">
               {submitted ? (
                 <div className="py-10 text-center animate-scale-in">

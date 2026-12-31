@@ -88,7 +88,7 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
     <header className="sticky top-0 z-50 w-full">
       {/* Top Information Bar */}
       <div className="bg-[#001c2e] text-slate-200 border-b border-white/10 pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="site-container">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-1.5 sm:py-2 text-[11px] sm:text-xs">
             <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-5 gap-y-1 min-w-0">
               <span className="inline-flex items-center gap-1.5 text-slate-200 truncate">
@@ -135,7 +135,7 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
             : "border-slate-100"
         }`}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="site-container">
           <div className="flex h-[74px] items-center justify-between gap-4">
             <a
               href="#home"
@@ -302,7 +302,7 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
           aria-hidden={!mobileOpen}
         >
           <div className="mobile-drawer-inner">
-            <div className="mx-auto max-w-7xl px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-1">
+            <div className="site-container py-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-1">
               <a
                 href="#home"
                 onClick={closeMobile}

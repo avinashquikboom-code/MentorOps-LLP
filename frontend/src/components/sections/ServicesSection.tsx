@@ -69,12 +69,12 @@ interface ServicesSectionProps {
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section id="services" className="bg-[#f4f7f9] py-20 lg:py-24 -mt-12 pt-28 sm:pt-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <Reveal className="mx-auto max-w-3xl text-center">
           <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#008fa0]">
             End-to-End Capabilities
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#002B45]">
+          <h2 className="mt-3 section-title font-extrabold tracking-tight text-[#002B45]">
             Complete HVAC Solutions for Industrial Facilities
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -86,10 +86,10 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
 
         <StaggerGrid
           stagger={0.09}
-          className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 sm:mt-14 grid grid-cols-1 gap-6 sm:gap-7 sm:grid-cols-2 lg:grid-cols-3"
         >
           {SERVICES.map((service) => (
-            <StaggerItem key={service.id} y={24}>
+            <StaggerItem key={service.id} y={24} className="h-full">
               <ServiceCard service={service} onSelect={onSelectService} />
             </StaggerItem>
           ))}

@@ -31,13 +31,13 @@ export function ConsultationBanner({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 site-container">
         <Reveal className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
               Speak With Our Engineers
             </span>
-            <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            <h2 className="mt-4 section-title font-extrabold tracking-tight text-white">
               Ready to Optimize Your Plant Performance?
             </h2>
             <p className="mt-3 text-base sm:text-lg text-slate-100/95 leading-relaxed">

@@ -8,7 +8,7 @@ export function StatsStrip() {
   return (
     <section
       aria-label="Company Statistics"
-      className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-16"
+      className="relative z-20 site-container -mt-12 sm:-mt-16"
     >
       <div className="rounded-2xl bg-white shadow-xl shadow-[#002B45]/10 border border-slate-100 overflow-hidden">
         <StaggerGrid

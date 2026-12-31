@@ -13,7 +13,7 @@ interface FooterProps {
 export function Footer({ onSelectService }: FooterProps) {
   return (
     <footer className="bg-[#001c2e] text-slate-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <div className="site-container py-16">
         <Reveal y={18} duration={0.55}>
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Company */}
@@ -153,7 +153,7 @@ export function Footer({ onSelectService }: FooterProps) {
 
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/10 bg-[#001523]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="site-container pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>© 2026 MentorOps LLP. All Rights Reserved.</p>
           <div className="flex items-center gap-3">
             <a href="#contact" className="hover:text-[#00D5E5] transition-colors">

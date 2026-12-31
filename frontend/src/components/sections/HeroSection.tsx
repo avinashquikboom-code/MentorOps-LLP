@@ -57,8 +57,8 @@ export function HeroSection({
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-36">
-        <div className="max-w-3xl">
+      <div className="relative z-10 site-container pt-14 pb-24 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-36">
+        <div className="max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -75,7 +75,7 @@ export function HeroSection({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1, ease: PREMIUM_EASE }}
-            className="mt-5 sm:mt-6 text-[clamp(2rem,5.4vw,3.65rem)] font-extrabold tracking-tight text-white leading-[1.1] sm:leading-[1.08]"
+            className="mt-5 sm:mt-6 hero-title font-extrabold tracking-tight text-white"
           >
             Engineering Performance Beyond{" "}
             <motion.span

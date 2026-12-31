@@ -13,7 +13,7 @@ export function WhyEfficientSection() {
     >
       <div className="absolute inset-0 bg-engineering-grid opacity-30 pointer-events-none" />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left Side: Industrial Cooling Tower Image with Reveal */}
           <Reveal
@@ -58,12 +58,12 @@ export function WhyEfficientSection() {
           </Reveal>
 
           {/* Right Side: Content Slide-in & Sequential Benefits */}
-          <div className="relative z-10 lg:col-span-6 px-4 sm:px-8 lg:pl-16 lg:pr-10 py-16 sm:py-20 flex flex-col justify-center">
+          <div className="relative z-10 lg:col-span-6 px-4 sm:px-8 lg:pl-16 lg:pr-[max(2rem,4vw)] py-14 sm:py-16 lg:py-20 flex flex-col justify-center">
             <Reveal y={0} x={24} duration={0.6}>
               <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#00D5E5]">
                 Operational Impact
               </span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              <h2 className="mt-3 section-title font-extrabold tracking-tight text-white">
                 Why Efficient HVAC Matters?
               </h2>
               <p className="mt-4 text-slate-300 text-base leading-relaxed max-w-xl">

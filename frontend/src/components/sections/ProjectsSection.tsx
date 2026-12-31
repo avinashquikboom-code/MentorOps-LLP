@@ -24,7 +24,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           onSelect(project);
         }
       }}
-      className="group relative h-[320px] sm:h-[360px] lg:h-[390px] w-full overflow-hidden rounded-2xl bg-[#002B45] shadow-md hover:shadow-2xl hover:shadow-[#002B45]/25 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D5E5]"
+      className="group relative aspect-[4/3] sm:aspect-auto sm:h-[360px] lg:h-[390px] w-full overflow-hidden rounded-2xl bg-[#002B45] shadow-md hover:shadow-2xl hover:shadow-[#002B45]/25 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D5E5]"
     >
       <Image
         src={project.image}
@@ -80,13 +80,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
   return (
     <section id="projects" className="bg-[#f4f7f9] py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#008fa0]">
               Proven Execution
             </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#002B45]">
+            <h2 className="mt-3 section-title font-extrabold tracking-tight text-[#002B45]">
               Projects That Drive Performance
             </h2>
             <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
