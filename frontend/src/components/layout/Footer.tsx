@@ -1,6 +1,6 @@
 "use client";
 
-import { Globe, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY_INFO, QUICK_LINKS, SERVICES } from "@/data/site-content";
 import { Logo } from "@/components/ui/Logo";
 import { Reveal } from "@/components/ui/MotionPrimitives";
@@ -137,19 +137,6 @@ export function Footer({ onSelectService }: FooterProps) {
                     <Mail className="h-4 w-4" />
                   </span>
                   <span className="pt-1 break-all">{COMPANY_INFO.email}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={COMPANY_INFO.websiteHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-slate-300 hover:text-[#00D5E5] transition-colors group"
-                >
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00D5E5]/10 text-[#00D5E5] group-hover:bg-[#00D5E5] group-hover:text-[#002B45] transition-colors">
-                    <Globe className="h-4 w-4" />
-                  </span>
-                  <span className="pt-1">{COMPANY_INFO.website}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-slate-300">
