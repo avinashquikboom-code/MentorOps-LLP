@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
   Activity,
   Bell,
@@ -528,15 +527,16 @@ export function AdminShell() {
         </nav>
 
         <div className="p-3 border-t border-white/10">
-          <Link
-            href="/"
+          <a
+            href={process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}
             target="_blank"
+            rel="noopener noreferrer"
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10"
           >
             <Globe className="h-3.5 w-3.5 text-[#00D5E5]" />
             View Live Website
             <ExternalLink className="h-3 w-3" />
-          </Link>
+          </a>
         </div>
       </aside>
 

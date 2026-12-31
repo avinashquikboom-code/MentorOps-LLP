@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Loader2, Lock, Mail, ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { apiFetch, saveAuthSession, type StoredAdminUser } from "@/lib/api";
 
@@ -156,13 +155,13 @@ export function AdminLoginView() {
           </div>
 
           <div className="mt-5 text-center">
-            <Link
-              href="/"
+            <a
+              href={process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#002B45] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to MentorOps Website
-            </Link>
+            </a>
           </div>
         </div>
       </div>
