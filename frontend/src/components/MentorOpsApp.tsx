@@ -34,7 +34,7 @@ export function MentorOpsApp() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white overflow-x-clip">
+    <div className="min-h-[100dvh] flex flex-col bg-white overflow-x-clip">
       <Header
         onOpenConsultation={openConsultation}
         onSelectService={(service) => setSelectedService(service)}

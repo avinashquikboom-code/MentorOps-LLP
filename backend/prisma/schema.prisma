@@ -1,0 +1,260 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  EDITOR
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  CONVERTED
+  CLOSED
+}
+
+enum NavLocation {
+  HEADER
+  FOOTER_QUICK
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         UserRole      @default(EDITOR)
+  isActive     Boolean       @default(true)
+  refreshToken String?
+  lastLoginAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  media        MediaAsset[]
+  logs         ActivityLog[]
+}
+
+model SiteSetting {
+  id              String   @id @default("default")
+  companyName     String   @default("MentorOps LLP")
+  logoUrl         String   @default("/images/mentorops-logo.png")
+  tagline         String   @default("Engineering Performance Beyond Temperature Control.")
+  footerDesc      String   @default("Specialized industrial HVAC and process cooling engineering partner delivering end-to-end reliability from design through long-term plant operations.")
+  location        String   @default("Vadodara, Gujarat, India")
+  phone           String   @default("+91 98795 43210")
+  email           String   @default("info@mentorops.in")
+  supportHours    String   @default("Mon–Sat Engineering Desk · 24/7 Emergency Plant Support")
+  topBarTags      String[] @default(["Industrial HVAC", "Process Cooling", "Utilities", "End-to-End Support"])
+  linkedinUrl     String   @default("https://www.linkedin.com")
+  youtubeUrl      String   @default("https://www.youtube.com")
+  copyrightText   String   @default("© 2026 MentorOps LLP. All Rights Reserved.")
+  privacyPolicy   String   @default("MentorOps LLP respects your privacy and handles all plant enquiry data strictly for engineering consultation purposes.")
+  termsConditions String   @default("All technical specifications and proposals shared through MentorOps LLP are subject to site assessment and formal contract.")
+  updatedAt       DateTime @updatedAt
+}
+
+model HeroSection {
+  id               String   @id @default("default")
+  badgeText        String   @default("Industrial HVAC & Process Cooling Specialists")
+  heading          String   @default("Engineering Performance Beyond")
+  highlightText    String   @default("Temperature Control.")
+  description      String   @default("End-to-end industrial HVAC solutions — from project planning to long-term plant performance — with engineering expertise, reliable execution and continuous support.")
+  backgroundImage  String   @default("/images/hero-hvac.jpg")
+  primaryCtaText   String   @default("Get Consultation")
+  primaryCtaLink   String   @default("#contact")
+  secondaryCtaText String   @default("Watch Our Capabilities")
+  isEnabled        Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+}
+
+model AboutSection {
+  id          String   @id @default("default")
+  eyebrow     String   @default("About MentorOps LLP")
+  heading     String   @default("Single-Source Industrial HVAC & Utility Engineering Partner")
+  description String   @default("Based in Vadodara, Gujarat, MentorOps LLP combines thermal engineering rigor, disciplined site execution, and lifecycle maintenance support for high-uptime industrial plants across India.")
+  mission     String   @default("Deliver reliable, energy-efficient HVAC and process cooling systems engineered for measurable plant performance.")
+  vision      String   @default("Be India's most trusted lifecycle partner for sustainable industrial thermal infrastructure.")
+  image       String   @default("/images/project-process-cooling.jpg")
+  highlights  String[] @default(["ASHRAE & GMP-aligned designs", "End-to-end turnkey execution", "24/7 SLA-backed plant support", "Energy-first optimization"])
+  updatedAt   DateTime @updatedAt
+}
+
+model Stat {
+  id        String   @id @default(cuid())
+  value     String
+  label     String
+  sublabel  String?
+  icon      String   @default("Award")
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  description  String
+  image        String
+  icon         String   @default("Wrench")
+  highlights   String[] @default([])
+  deliverables String[] @default([])
+  order        Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model WhyChooseSection {
+  id            String   @id @default("default")
+  eyebrow       String   @default("Operational Impact")
+  heading       String   @default("Why Efficient HVAC Matters?")
+  description   String   @default("In energy-intensive industrial plants, thermal engineering directly shapes uptime, product quality, and long-term profitability.")
+  image         String   @default("/images/cooling-tower.jpg")
+  badgeTitle    String   @default("Engineering Standard")
+  badgeSubtitle String   @default("Energy-First Thermal Design")
+  updatedAt     DateTime @updatedAt
+}
+
+model Benefit {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  icon        String   @default("Zap")
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Industry {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  icon        String   @default("Factory")
+  image       String?
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id             String    @id @default(cuid())
+  title          String
+  location       String
+  category       String
+  clientName     String?
+  capacity       String
+  description    String
+  image          String
+  gallery        String[]  @default([])
+  outcomes       String[]  @default([])
+  completionDate DateTime?
+  isFeatured     Boolean   @default(false)
+  isPublished    Boolean   @default(true)
+  order          Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  company   String
+  quote     String
+  rating    Int      @default(5)
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Enquiry {
+  id            String     @id @default(cuid())
+  name          String
+  company       String?
+  email         String
+  phone         String
+  service       String
+  message       String
+  status        LeadStatus @default(NEW)
+  assignedTo    String?
+  internalNotes String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Consultation {
+  id            String     @id @default(cuid())
+  name          String
+  company       String?
+  email         String
+  phone         String
+  service       String
+  preferredDate String?
+  notes         String?
+  status        LeadStatus @default(NEW)
+  assignedTo    String?
+  internalNotes String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model MediaAsset {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  url          String
+  category     String   @default("general")
+  mimeType     String
+  size         Int
+  altText      String?
+  uploadedById String?
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+}
+
+model SeoPage {
+  id              String   @id @default(cuid())
+  pageSlug        String   @unique
+  pageName        String
+  metaTitle       String
+  metaDescription String
+  keywords        String
+  ogImage         String?
+  canonicalUrl    String?
+  robotsIndex     Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+}
+
+model NavItem {
+  id        String      @id @default(cuid())
+  label     String
+  href      String
+  location  NavLocation @default(HEADER)
+  order     Int         @default(0)
+  isActive  Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userName  String
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  createdAt DateTime @default(now())
+}

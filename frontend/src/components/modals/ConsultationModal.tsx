@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, X, Send } from "lucide-react";
 import { SERVICES } from "@/data/site-content";
+import { apiFetch } from "@/lib/api";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -39,7 +40,7 @@ export function ConsultationModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError("Please complete your name, email, and phone number.");
@@ -51,10 +52,27 @@ export function ConsultationModal({
     }
     setError("");
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await apiFetch("/api/public/consultations", {
+        method: "POST",
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          service,
+          notes: notes.trim() || undefined,
+        }),
+      });
       setSuccess(true);
-    }, 850);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not submit consultation request."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetAndClose = () => {
@@ -72,11 +90,11 @@ export function ConsultationModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="consultation-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#001523]/75 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#001523]/75 backdrop-blur-sm animate-fade-in"
       onClick={resetAndClose}
     >
       <div
-        className="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden animate-scale-in"
+        className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl bg-white shadow-2xl border border-slate-200 animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between bg-[#002B45] px-6 py-5 text-white">
@@ -142,7 +160,7 @@ export function ConsultationModal({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base sm:text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -159,7 +177,7 @@ export function ConsultationModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@plant.com"
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base sm:text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
                   />
                 </div>
                 <div>
@@ -175,7 +193,7 @@ export function ConsultationModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXX XXXXX"
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base sm:text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
                   />
                 </div>
               </div>
@@ -190,7 +208,7 @@ export function ConsultationModal({
                   id="modal-service"
                   value={service}
                   onChange={(e) => setService(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
                 >
                   {SERVICES.map((item) => (
                     <option key={item.id} value={item.title}>
@@ -215,7 +233,7 @@ export function ConsultationModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Share plant location, cooling load, or preferred call time..."
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5] resize-none"
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-base sm:text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5] resize-none"
                 />
               </div>
 

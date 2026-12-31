@@ -11,6 +11,7 @@ import {
   Send,
 } from "lucide-react";
 import { COMPANY_INFO, SERVICES } from "@/data/site-content";
+import { apiFetch } from "@/lib/api";
 
 interface FormErrors {
   name?: string;
@@ -27,6 +28,7 @@ export function ContactSection() {
   const [service, setService] = useState("Assessment");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -46,15 +48,34 @@ export function ContactSection() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
+    setSubmitError("");
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await apiFetch("/api/public/enquiries", {
+        method: "POST",
+        body: JSON.stringify({
+          name: name.trim(),
+          company: company.trim() || undefined,
+          email: email.trim(),
+          phone: phone.trim(),
+          service,
+          message: message.trim(),
+        }),
+      });
       setSubmitted(true);
-    }, 900);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Could not submit your enquiry. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -188,6 +209,12 @@ export function ContactSection() {
                     </p>
                   </div>
 
+                  {submitError && (
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+                      {submitError}
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
@@ -202,7 +229,7 @@ export function ContactSection() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Rajesh Patel"
-                        className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5] ${
+                        className={`w-full rounded-xl border bg-white px-4 py-3 text-base sm:text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5] ${
                           errors.name ? "border-red-400" : "border-slate-200"
                         }`}
                       />
@@ -224,7 +251,7 @@ export function ContactSection() {
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Apex Manufacturing Ltd."
-                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
+                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base sm:text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
                       />
                     </div>
                   </div>
@@ -243,7 +270,7 @@ export function ContactSection() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
-                        className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5] ${
+                        className={`w-full rounded-xl border bg-white px-4 py-3 text-base sm:text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5] ${
                           errors.email ? "border-red-400" : "border-slate-200"
                         }`}
                       />
@@ -265,7 +292,7 @@ export function ContactSection() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5] ${
+                        className={`w-full rounded-xl border bg-white px-4 py-3 text-base sm:text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5] ${
                           errors.phone ? "border-red-400" : "border-slate-200"
                         }`}
                       />
@@ -286,7 +313,7 @@ export function ContactSection() {
                       id="contact-service"
                       value={service}
                       onChange={(e) => setService(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base sm:text-sm text-[#002B45] focus:outline-none focus:ring-2 focus:ring-[#00D5E5]"
                     >
                       {SERVICES.map((item) => (
                         <option key={item.id} value={item.title}>
@@ -312,7 +339,7 @@ export function ContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Describe your facility type, cooling capacity (TR), timeline, or operational challenge..."
-                      className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5] resize-none ${
+                      className={`w-full rounded-xl border bg-white px-4 py-3 text-base sm:text-sm text-[#002B45] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00D5E5] resize-none ${
                         errors.message ? "border-red-400" : "border-slate-200"
                       }`}
                     />

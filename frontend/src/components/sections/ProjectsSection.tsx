@@ -23,7 +23,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           onSelect(project);
         }
       }}
-      className="group relative h-[360px] sm:h-[390px] w-full overflow-hidden rounded-2xl bg-[#002B45] shadow-md hover:shadow-2xl hover:shadow-[#002B45]/25 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D5E5]"
+      className="group relative h-[320px] sm:h-[360px] lg:h-[390px] w-full overflow-hidden rounded-2xl bg-[#002B45] shadow-md hover:shadow-2xl hover:shadow-[#002B45]/25 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D5E5]"
     >
       <Image
         src={project.image}
@@ -41,11 +41,11 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       />
 
       {/* Category Pill */}
-      <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center rounded-full bg-[#00D5E5]/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#002B45] shadow-sm">
+      <div className="absolute top-4 left-4 right-4 sm:top-5 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center rounded-full bg-[#00D5E5]/90 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#002B45] shadow-sm">
           {project.category}
         </span>
-        <span className="inline-flex items-center rounded-full bg-[#001c2e]/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm border border-white/15">
+        <span className="inline-flex items-center rounded-full bg-[#001c2e]/75 px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-white backdrop-blur-sm border border-white/15">
           {project.capacity}
         </span>
       </div>

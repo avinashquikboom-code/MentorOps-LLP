@@ -148,7 +148,7 @@ export function Footer({ onSelectService }: FooterProps) {
 
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/10 bg-[#001523]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>© 2026 MentorOps LLP. All Rights Reserved.</p>
           <div className="flex items-center gap-3">
             <a href="#contact" className="hover:text-[#00D5E5] transition-colors">

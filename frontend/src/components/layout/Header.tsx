@@ -42,8 +42,19 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
         setServicesOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+        setMobileOpen(false);
+        setMobileServicesOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const closeMobile = () => {
@@ -54,24 +65,24 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Top Information Bar */}
-      <div className="bg-[#001c2e] text-slate-200 border-b border-white/10">
+      <div className="bg-[#001c2e] text-slate-200 border-b border-white/10 pt-[env(safe-area-inset-top)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-2 text-xs">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-              <span className="inline-flex items-center gap-1.5 text-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-1.5 sm:py-2 text-[11px] sm:text-xs">
+            <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-5 gap-y-1 min-w-0">
+              <span className="inline-flex items-center gap-1.5 text-slate-200 truncate">
                 <MapPin className="h-3.5 w-3.5 text-[#00D5E5] shrink-0" />
-                <span>{COMPANY_INFO.location}</span>
+                <span className="truncate">{COMPANY_INFO.location}</span>
               </span>
               <a
                 href={COMPANY_INFO.phoneHref}
-                className="inline-flex items-center gap-1.5 hover:text-[#00D5E5] transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-[#00D5E5] transition-colors shrink-0 whitespace-nowrap"
               >
                 <Phone className="h-3.5 w-3.5 text-[#00D5E5] shrink-0" />
                 <span>{COMPANY_INFO.phone}</span>
               </a>
               <a
                 href={COMPANY_INFO.emailHref}
-                className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#00D5E5] transition-colors"
+                className="hidden md:inline-flex items-center gap-1.5 hover:text-[#00D5E5] transition-colors shrink-0"
               >
                 <Mail className="h-3.5 w-3.5 text-[#00D5E5] shrink-0" />
                 <span>{COMPANY_INFO.email}</span>
@@ -108,7 +119,7 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
               href="#home"
               className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D5E5] rounded-lg"
             >
-              <Logo variant="dark" />
+              <Logo variant="dark" priority />
             </a>
 
             {/* Desktop Menu */}
@@ -237,21 +248,25 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
           </div>
         </div>
 
-        {/* Mobile Menu Drawer */}
-        {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-100 bg-white animate-fade-in">
-            <div className="mx-auto max-w-7xl px-4 py-4 space-y-1">
+        {/* Mobile Menu Drawer (smooth accordion transition) */}
+        <div
+          className="lg:hidden mobile-drawer border-t border-slate-100 bg-white"
+          data-open={mobileOpen}
+          aria-hidden={!mobileOpen}
+        >
+          <div className="mobile-drawer-inner">
+            <div className="mx-auto max-w-7xl px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-1">
               <a
                 href="#home"
                 onClick={closeMobile}
-                className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9]"
+                className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9] active:bg-[#e8eff3]"
               >
                 Home
               </a>
               <a
                 href="#why-efficient"
                 onClick={closeMobile}
-                className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9]"
+                className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9] active:bg-[#e8eff3]"
               >
                 About Us
               </a>
@@ -259,11 +274,11 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
                 <button
                   type="button"
                   onClick={() => setMobileServicesOpen((prev) => !prev)}
-                  className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9]"
+                  className="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9] active:bg-[#e8eff3]"
                 >
                   <span>Services</span>
                   <ChevronDown
-                    className={`h-4 w-4 transition-transform ${
+                    className={`h-4 w-4 transition-transform duration-200 ${
                       mobileServicesOpen ? "rotate-180 text-[#00b2c2]" : ""
                     }`}
                   />
@@ -278,11 +293,11 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
                           closeMobile();
                           onSelectService(service);
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-sm text-slate-600 hover:text-[#002B45] hover:bg-[#f4f7f9]"
+                        className="flex min-h-[44px] w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-sm text-slate-600 hover:text-[#002B45] hover:bg-[#f4f7f9] active:bg-[#e8eff3]"
                       >
                         <IconRenderer
                           name={service.icon}
-                          className="h-4 w-4 text-[#00b2c2]"
+                          className="h-4 w-4 text-[#00b2c2] shrink-0"
                         />
                         <span>{service.title}</span>
                       </button>
@@ -293,21 +308,21 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
               <a
                 href="#industries"
                 onClick={closeMobile}
-                className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9]"
+                className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9] active:bg-[#e8eff3]"
               >
                 Industries
               </a>
               <a
                 href="#projects"
                 onClick={closeMobile}
-                className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9]"
+                className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9] active:bg-[#e8eff3]"
               >
                 Projects
               </a>
               <a
                 href="#contact"
                 onClick={closeMobile}
-                className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9]"
+                className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-[#002B45] hover:bg-[#f4f7f9] active:bg-[#e8eff3]"
               >
                 Contact Us
               </a>
@@ -315,9 +330,9 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
               <div className="pt-3 mt-2 border-t border-slate-100 space-y-3">
                 <a
                   href={COMPANY_INFO.emailHref}
-                  className="flex items-center gap-2 px-3 text-xs text-slate-600"
+                  className="flex min-h-[40px] items-center gap-2 px-3 text-xs text-slate-600 break-all"
                 >
-                  <Mail className="h-4 w-4 text-[#00b2c2]" />
+                  <Mail className="h-4 w-4 text-[#00b2c2] shrink-0" />
                   <span>{COMPANY_INFO.email}</span>
                 </a>
                 <button
@@ -326,7 +341,7 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
                     closeMobile();
                     onOpenConsultation();
                   }}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#00D5E5] px-5 py-3 text-sm font-bold text-[#002B45] shadow-md shadow-[#00D5E5]/20"
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#00D5E5] px-5 py-3 text-sm font-bold text-[#002B45] shadow-md shadow-[#00D5E5]/20 active:scale-[0.99] transition-transform"
                 >
                   Get Consultation
                   <ArrowRight className="h-4 w-4" />
@@ -334,7 +349,7 @@ export function Header({ onOpenConsultation, onSelectService }: HeaderProps) {
               </div>
             </div>
           </div>
-        )}
+        </div>
       </nav>
     </header>
   );

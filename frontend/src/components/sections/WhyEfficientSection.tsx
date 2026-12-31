@@ -43,7 +43,7 @@ export function WhyEfficientSection() {
             </div>
 
             {/* Subtle floating badge */}
-            <div className="absolute bottom-6 left-6 z-20 rounded-xl bg-[#001c2e]/85 border border-[#00D5E5]/35 px-4 py-3 backdrop-blur-md">
+            <div className="absolute bottom-5 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 z-20 rounded-xl bg-[#001c2e]/88 border border-[#00D5E5]/35 px-4 py-3 backdrop-blur-md">
               <p className="text-xs font-bold uppercase tracking-wider text-[#00D5E5]">
                 Engineering Standard
               </p>

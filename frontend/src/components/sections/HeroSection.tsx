@@ -54,40 +54,40 @@ export function HeroSection({
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-28 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-36">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-36">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00D5E5]/35 bg-[#00D5E5]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#00D5E5] backdrop-blur-sm animate-fade-in-up">
-            <span className="h-2 w-2 rounded-full bg-[#00D5E5] animate-pulse" />
-            Industrial HVAC &amp; Process Cooling Specialists
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#00D5E5]/35 bg-[#00D5E5]/10 px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#00D5E5] backdrop-blur-sm animate-fade-in-up max-w-full">
+            <span className="h-2 w-2 rounded-full bg-[#00D5E5] animate-pulse shrink-0" />
+            <span className="truncate">Industrial HVAC &amp; Process Cooling Specialists</span>
           </div>
 
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[58px] lg:leading-[1.08] animate-fade-in-up delay-100">
+          <h1 className="mt-5 sm:mt-6 text-[clamp(2rem,5.4vw,3.65rem)] font-extrabold tracking-tight text-white leading-[1.1] sm:leading-[1.08] animate-fade-in-up delay-100">
             Engineering Performance Beyond{" "}
             <span className="text-[#00D5E5]">Temperature Control.</span>
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg lg:text-[19px] leading-relaxed text-slate-200/95 max-w-2xl animate-fade-in-up delay-200">
+          <p className="mt-4 sm:mt-6 text-[15px] sm:text-lg lg:text-[19px] leading-relaxed text-slate-200/95 max-w-2xl animate-fade-in-up delay-200">
             End-to-end industrial HVAC solutions — from project planning to
             long-term plant performance — with engineering expertise, reliable
             execution and continuous support.
           </p>
 
-          <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 animate-fade-in-up delay-300">
+          <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 animate-fade-in-up delay-300">
             <button
               type="button"
               onClick={onOpenConsultation}
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#00D5E5] px-7 py-3.5 text-sm sm:text-base font-bold text-[#002B45] shadow-lg shadow-[#00D5E5]/25 hover:bg-[#00c1d1] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-[#00D5E5] px-7 py-3.5 text-sm sm:text-base font-bold text-[#002B45] shadow-lg shadow-[#00D5E5]/25 hover:bg-[#00c1d1] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
             >
               Get Consultation
-              <ArrowRight className="h-4.5 w-4.5" />
+              <ArrowRight className="h-4.5 w-4.5 shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={onOpenCapabilities}
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/30 bg-white/10 px-7 py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-sm hover:bg-white/20 hover:border-[#00D5E5]/70 transition-all cursor-pointer"
+              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl border border-white/30 bg-white/10 px-7 py-3.5 text-sm sm:text-base font-semibold text-white backdrop-blur-sm hover:bg-white/20 hover:border-[#00D5E5]/70 transition-all cursor-pointer"
             >
-              <PlayCircle className="h-5 w-5 text-[#00D5E5]" />
+              <PlayCircle className="h-5 w-5 text-[#00D5E5] shrink-0" />
               Watch Our Capabilities
             </button>
           </div>
